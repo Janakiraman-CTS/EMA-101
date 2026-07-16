@@ -1,0 +1,72 @@
+/* Block: columns-featured -- featured-story 2-column layout.
+   Values extracted from source computed styles. */
+
+/* Row: stacked on mobile, image first */
+.columns-featured > div {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Cells */
+.columns-featured > div > div {
+  order: 1;
+}
+
+.columns-featured > div > .columns-featured-img-col {
+  order: 0;
+}
+
+/* Image: rounded, 3:2, cover */
+.columns-featured img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* Heading */
+.columns-featured h2 {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xl);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+
+/* Byline ("By Taylor Brooks") */
+.columns-featured > div > div > p {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-color);
+}
+
+.columns-featured > div > div > p:first-of-type {
+  margin-top: 16px;
+}
+
+/* Meta line (date / read time) */
+.columns-featured > div > div > p:last-of-type {
+  margin-top: 8px;
+  color: var(--link-color);
+}
+
+@media (width >= 900px) {
+  .columns-featured > div {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .columns-featured > div > div {
+    flex: 1;
+    order: unset;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "variantName": "columns-featured",
+  "baseBlock": "columns",
+  "version": "1.0.0",
+  "created": "2026-07-16T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://wknd-trendsetters.site/",
+    "originPage": "WKND Trendsetters home page",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "wide",
+    "purpose": "featured-story",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "image + text-block (breadcrumb + heading + author/date meta)",
+    "buttonCount": 0,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "featured story / article promo with image beside metadata",
+      "two-column image + text layouts",
+      "editorial spotlights"
+    ],
+    "notSuitableFor": [
+      "multi-image grids without text",
+      "repeating card grids"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/index"],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-16T00:00:00.000Z"
+  }
+}
