@@ -1,0 +1,10 @@
+{
+  "type": "doc",
+  "sites": {
+    "ema-101": {
+      "previewOrg": "janakiraman-cts",
+      "previewSite": "ema-101",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

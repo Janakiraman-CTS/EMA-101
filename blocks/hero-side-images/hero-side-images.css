@@ -1,0 +1,123 @@
+/* Block: hero-side-images -- CSS extracted from source computed styles */
+
+/* Section sits on a light grey background with generous vertical padding.
+   The .light section styling from styles.css already provides #f5f5f5 bg;
+   here we ensure the hero has its own spacing when used standalone. */
+
+.hero-side-images {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Each authored row is a single-cell wrapper; let its cell fill the column. */
+.hero-side-images > div {
+  display: contents;
+}
+
+/* Text content column */
+.hero-side-images .hero-side-images-content h1,
+.hero-side-images .hero-side-images-content h2 {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xxl);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1.12px;
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+
+.hero-side-images .hero-side-images-content p {
+  margin: 24px 0 0;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+  color: var(--text-color);
+}
+
+/* CTA actions row */
+.hero-side-images .hero-side-images-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* Buttons: primary = black filled, secondary = white outlined, both pill.
+   Styled directly so the block renders correctly even without framework
+   button decoration. */
+.hero-side-images .hero-side-images-actions a.button,
+.hero-side-images .hero-side-images-actions a:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 2px solid var(--text-color);
+  border-radius: 9999px;
+  padding: 12px 24px;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.hero-side-images .hero-side-images-actions a.primary,
+.hero-side-images .hero-side-images-actions a:first-child {
+  background-color: var(--text-color);
+  color: var(--background-color);
+}
+
+.hero-side-images .hero-side-images-actions a.secondary {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.hero-side-images .hero-side-images-actions a.primary:hover,
+.hero-side-images .hero-side-images-actions a.secondary:hover {
+  text-decoration: none;
+}
+
+/* Image media grid: 2 columns, images 3:2 aspect, rounded corners, 8px gap.
+   Third image occupies bottom-left, leaving bottom-right empty. */
+.hero-side-images .hero-side-images-media {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.hero-side-images .hero-side-images-media picture {
+  display: block;
+  line-height: 0;
+}
+
+.hero-side-images .hero-side-images-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+@media (width >= 900px) {
+  .hero-side-images {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  /* Text left (column 1), images right (column 2) regardless of source order. */
+  .hero-side-images .hero-side-images-content {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hero-side-images .hero-side-images-media {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

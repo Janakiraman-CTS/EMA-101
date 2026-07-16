@@ -1,0 +1,144 @@
+/* Block: hero-overlay -- full-width CTA banner with cover image + dark gradient overlay */
+
+/* Full-width dark section band around the card (source: 128px 0, black bg) */
+.hero-overlay-container.section {
+  margin: 0;
+  padding: 64px 0;
+  background-color: var(--dark-color);
+  color: #fff;
+}
+
+/* Constrain the card to the content width, remove default section max-width clamp on wrapper */
+.hero-overlay-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* The block itself is the rounded card that clips the image + overlay */
+.hero-overlay {
+  position: relative;
+  display: flex;
+  min-height: 448px;
+  border-radius: 20px;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* Dark gradient overlay (source: linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 60%)) */
+.hero-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: linear-gradient(to top, rgb(0 0 0 / 70%) 0%, rgb(0 0 0 / 0%) 60%);
+  pointer-events: none;
+}
+
+/* Row 1 = image cell -> absolute cover fill behind content */
+.hero-overlay > div:first-child {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+}
+
+/* Row 2 = content cell -> overlaid text block */
+.hero-overlay > div:last-child {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 40px 24px;
+  max-width: 672px;
+}
+
+.hero-overlay > div:first-child > div,
+.hero-overlay > div:first-child picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-overlay > div:last-child > div {
+  margin: 0;
+}
+
+.hero-overlay > div:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Heading (source: 56px Syncopate 700, line-height 61.6px, letter-spacing -1.12px, uppercase, white) */
+.hero-overlay h2 {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xxl);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1.12px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* Subheading paragraph (source: 18px Instrument Sans, line-height 28.8px, white, margin-top 16px) */
+.hero-overlay p {
+  margin: 16px 0 0;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #fff;
+}
+
+/* CTA link -> white pill button on dark (source: white bg, black text, 2px white border, radius 9999px, 12px 24px, 14px/600) */
+.hero-overlay p:last-child {
+  margin-top: 32px;
+}
+
+.hero-overlay a,
+.hero-overlay a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: 9999px;
+  padding: 12px 24px;
+  background-color: #fff;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.hero-overlay a:hover,
+.hero-overlay a.button:any-link:hover {
+  background-color: transparent;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* No-image fallback: dark card so white text stays legible */
+.hero-overlay.no-image {
+  background-color: var(--dark-color);
+}
+
+.hero-overlay.no-image::after {
+  display: none;
+}
+
+@media (width >= 900px) {
+  .hero-overlay-container.section {
+    padding: 128px 0;
+  }
+
+  .hero-overlay-wrapper {
+    padding: 0 32px;
+  }
+
+  .hero-overlay > div:last-child {
+    padding: 64px;
+  }
+}
